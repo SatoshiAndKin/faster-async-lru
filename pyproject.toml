@@ -1,2 +1,2 @@
 [build-system]
-requires = ["setuptools", "wheel", "mypy[mypyc]==1.19.1"]
+requires = ["setuptools", "wheel", "mypy[mypyc] @ git+https://github.com/SatoshiAndKin/mypy.git@f2b0450d37ed384000752e4af8921ebc05bb62b8 ; implementation_name == 'cpython'"]

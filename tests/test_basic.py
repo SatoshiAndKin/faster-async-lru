@@ -151,12 +151,12 @@ async def test_alru_cache_dict_not_shared(check_lru: Callable[..., None]) -> Non
     assert ret1 == ret2
 
     assert (
-        coro1._LRUCacheWrapper__cache[1].task.result()  # type: ignore[attr-defined]
-        == coro2._LRUCacheWrapper__cache[1].task.result()  # type: ignore[attr-defined]
+        coro1._LRUCacheWrapper__cache[1].task.result()
+        == coro2._LRUCacheWrapper__cache[1].task.result()
     )
-    assert coro1._LRUCacheWrapper__cache != coro2._LRUCacheWrapper__cache  # type: ignore[attr-defined]
-    assert coro1._LRUCacheWrapper__cache.keys() == coro2._LRUCacheWrapper__cache.keys()  # type: ignore[attr-defined]
-    assert coro1._LRUCacheWrapper__cache is not coro2._LRUCacheWrapper__cache  # type: ignore[attr-defined]
+    assert coro1._LRUCacheWrapper__cache != coro2._LRUCacheWrapper__cache
+    assert coro1._LRUCacheWrapper__cache.keys() == coro2._LRUCacheWrapper__cache.keys()
+    assert coro1._LRUCacheWrapper__cache is not coro2._LRUCacheWrapper__cache
 
 
 async def test_alru_cache_parameters() -> None:

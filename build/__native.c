@@ -223,7 +223,7 @@ _CacheItem_set_later_call(async_lru____CacheItemObject *self, PyObject *value, v
         tmp = NULL;
     }
     if (tmp != NULL) goto __LL1;
-    CPy_TypeError("object or None", value); 
+    CPy_TypeError("object or None", value);
     tmp = NULL;
 __LL1: ;
     if (!tmp)
@@ -612,7 +612,7 @@ _LRUCacheWrapper_set___3_module__(async_lru____LRUCacheWrapperObject *self, PyOb
     if (likely(PyUnicode_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("str", value); 
+        CPy_TypeError("str", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -650,7 +650,7 @@ _LRUCacheWrapper_set___3_name__(async_lru____LRUCacheWrapperObject *self, PyObje
     if (likely(PyUnicode_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("str", value); 
+        CPy_TypeError("str", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -688,7 +688,7 @@ _LRUCacheWrapper_set___3_qualname__(async_lru____LRUCacheWrapperObject *self, Py
     if (likely(PyUnicode_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("str", value); 
+        CPy_TypeError("str", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -735,7 +735,7 @@ _LRUCacheWrapper_set___3_doc__(async_lru____LRUCacheWrapperObject *self, PyObjec
         tmp = NULL;
     }
     if (tmp != NULL) goto __LL2;
-    CPy_TypeError("str or None", value); 
+    CPy_TypeError("str or None", value);
     tmp = NULL;
 __LL2: ;
     if (!tmp)
@@ -773,7 +773,7 @@ _LRUCacheWrapper_set___3_annotations__(async_lru____LRUCacheWrapperObject *self,
     if (likely(PyDict_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("dict", value); 
+        CPy_TypeError("dict", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -850,7 +850,7 @@ _LRUCacheWrapper_set___3_maxsize(async_lru____LRUCacheWrapperObject *self, PyObj
         tmp = NULL;
     }
     if (tmp != NULL) goto __LL3;
-    CPy_TypeError("int or None", value); 
+    CPy_TypeError("int or None", value);
     tmp = NULL;
 __LL3: ;
     if (!tmp)
@@ -927,7 +927,7 @@ _LRUCacheWrapper_set___3_ttl(async_lru____LRUCacheWrapperObject *self, PyObject 
         tmp = NULL;
     }
     if (tmp != NULL) goto __LL4;
-    CPy_TypeError("float or None", value); 
+    CPy_TypeError("float or None", value);
     tmp = NULL;
 __LL4: ;
     if (!tmp)
@@ -965,7 +965,7 @@ _LRUCacheWrapper_set___3_cache(async_lru____LRUCacheWrapperObject *self, PyObjec
     if (likely(PyDict_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("dict", value); 
+        CPy_TypeError("dict", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -1108,7 +1108,7 @@ _LRUCacheWrapper_set___3_first_loop(async_lru____LRUCacheWrapperObject *self, Py
         tmp = NULL;
     }
     if (tmp != NULL) goto __LL5;
-    CPy_TypeError("object or None", value); 
+    CPy_TypeError("object or None", value);
     tmp = NULL;
 __LL5: ;
     if (!tmp)
@@ -1367,7 +1367,7 @@ _LRUCacheWrapperInstanceMethod_set___3_module__(async_lru____LRUCacheWrapperInst
     if (likely(PyUnicode_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("str", value); 
+        CPy_TypeError("str", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -1405,7 +1405,7 @@ _LRUCacheWrapperInstanceMethod_set___3_name__(async_lru____LRUCacheWrapperInstan
     if (likely(PyUnicode_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("str", value); 
+        CPy_TypeError("str", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -1443,7 +1443,7 @@ _LRUCacheWrapperInstanceMethod_set___3_qualname__(async_lru____LRUCacheWrapperIn
     if (likely(PyUnicode_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("str", value); 
+        CPy_TypeError("str", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -1490,7 +1490,7 @@ _LRUCacheWrapperInstanceMethod_set___3_doc__(async_lru____LRUCacheWrapperInstanc
         tmp = NULL;
     }
     if (tmp != NULL) goto __LL6;
-    CPy_TypeError("str or None", value); 
+    CPy_TypeError("str or None", value);
     tmp = NULL;
 __LL6: ;
     if (!tmp)
@@ -1528,7 +1528,7 @@ _LRUCacheWrapperInstanceMethod_set___3_annotations__(async_lru____LRUCacheWrappe
     if (likely(PyDict_Check(value)))
         tmp = value;
     else {
-        CPy_TypeError("dict", value); 
+        CPy_TypeError("dict", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -1626,7 +1626,7 @@ _LRUCacheWrapperInstanceMethod_set___3_wrapper(async_lru____LRUCacheWrapperInsta
     if (likely(Py_TYPE(value) == CPyType__LRUCacheWrapper))
         tmp = value;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", value); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -2762,7 +2762,7 @@ wrapper__make_wrapper_obj_set___3_mypyc_env__(async_lru___wrapper__make_wrapper_
     if (likely(Py_TYPE(value) == CPyType__make_wrapper_env))
         tmp = value;
     else {
-        CPy_TypeError("async_lru._make_wrapper_env", value); 
+        CPy_TypeError("async_lru._make_wrapper_env", value);
         tmp = NULL;
     }
     if (!tmp)
@@ -2962,7 +2962,7 @@ PyObject *CPyPy__CacheItem___cancel(PyObject *self, PyObject *const *args, size_
     if (likely(Py_TYPE(obj_self) == CPyType__CacheItem))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._CacheItem", obj_self); 
+        CPy_TypeError("async_lru._CacheItem", obj_self);
         goto fail;
     }
     char retval = CPyDef__CacheItem___cancel(arg_self);
@@ -3603,7 +3603,7 @@ PyObject *CPyPy__LRUCacheWrapper_____init__(PyObject *self, PyObject *args, PyOb
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_fn = obj_fn;
@@ -3620,7 +3620,7 @@ PyObject *CPyPy__LRUCacheWrapper_____init__(PyObject *self, PyObject *args, PyOb
         arg_maxsize = NULL;
     }
     if (arg_maxsize != NULL) goto __LL10;
-    CPy_TypeError("int or None", obj_maxsize); 
+    CPy_TypeError("int or None", obj_maxsize);
     goto fail;
 __LL10: ;
     char arg_typed;
@@ -3641,7 +3641,7 @@ __LL10: ;
         arg_ttl = NULL;
     }
     if (arg_ttl != NULL) goto __LL11;
-    CPy_TypeError("float or None", obj_ttl); 
+    CPy_TypeError("float or None", obj_ttl);
     goto fail;
 __LL11: ;
     char retval = CPyDef__LRUCacheWrapper_____init__(arg_self, arg_fn, arg_maxsize, arg_typed, arg_ttl);
@@ -3829,7 +3829,7 @@ PyObject *CPyPy__LRUCacheWrapper_____tasks(PyObject *self, PyObject *const *args
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *retval = CPyDef__LRUCacheWrapper_____tasks(arg_self);
@@ -3930,7 +3930,7 @@ PyObject *CPyPy__LRUCacheWrapper____check_loop(PyObject *self, PyObject *const *
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_loop = obj_loop;
@@ -4071,7 +4071,7 @@ PyObject *CPyPy__LRUCacheWrapper___cache_invalidate(PyObject *self, PyObject *co
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_args = obj_args;
@@ -4292,7 +4292,7 @@ PyObject *CPyPy__LRUCacheWrapper___cache_clear(PyObject *self, PyObject *const *
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     char retval = CPyDef__LRUCacheWrapper___cache_clear(arg_self);
@@ -5028,7 +5028,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen_____next__(PyObject *self, PyOb
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapper_gen_____next__(arg___mypyc_self__);
@@ -5063,7 +5063,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen___send(PyObject *self, PyObject
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_arg = obj_arg;
@@ -5090,7 +5090,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen_____iter__(PyObject *self, PyOb
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapper_gen_____iter__(arg___mypyc_self__);
@@ -5143,7 +5143,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen___throw(PyObject *self, PyObjec
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_type = obj_type;
@@ -5151,13 +5151,13 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen___throw(PyObject *self, PyObjec
     if (obj_value == NULL) {
         arg_value = NULL;
     } else {
-        arg_value = obj_value; 
+        arg_value = obj_value;
     }
     PyObject *arg_traceback;
     if (obj_traceback == NULL) {
         arg_traceback = NULL;
     } else {
-        arg_traceback = obj_traceback; 
+        arg_traceback = obj_traceback;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapper_gen___throw(arg___mypyc_self__, arg_type, arg_value, arg_traceback);
     return retval;
@@ -5256,7 +5256,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen___close(PyObject *self, PyObjec
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapper_gen___close(arg___mypyc_self__);
@@ -5282,7 +5282,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapper_gen_____await__(PyObject *self, PyO
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapper_gen_____await__(arg___mypyc_self__);
@@ -5344,7 +5344,7 @@ PyObject *CPyPy__LRUCacheWrapper___cache_close(PyObject *self, PyObject *const *
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     char arg_wait;
@@ -5482,7 +5482,7 @@ PyObject *CPyPy__LRUCacheWrapper___cache_info(PyObject *self, PyObject *const *a
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *retval = CPyDef__LRUCacheWrapper___cache_info(arg_self);
@@ -5591,7 +5591,7 @@ PyObject *CPyPy__LRUCacheWrapper___cache_parameters(PyObject *self, PyObject *co
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *retval = CPyDef__LRUCacheWrapper___cache_parameters(arg_self);
@@ -5668,7 +5668,7 @@ PyObject *CPyPy__LRUCacheWrapper____cache_hit(PyObject *self, PyObject *const *a
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_key = obj_key;
@@ -5723,7 +5723,7 @@ PyObject *CPyPy__LRUCacheWrapper____cache_miss(PyObject *self, PyObject *const *
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_key = obj_key;
@@ -5999,7 +5999,7 @@ PyObject *CPyPy__LRUCacheWrapper____task_done_callback(PyObject *self, PyObject 
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_key = obj_key;
@@ -6721,7 +6721,7 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen_____next
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType__shield_and_handle_cancelled_error__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef__shield_and_handle_cancelled_error__LRUCacheWrapper_gen_____next__(arg___mypyc_self__);
@@ -6756,7 +6756,7 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen___send(P
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType__shield_and_handle_cancelled_error__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_arg = obj_arg;
@@ -6783,7 +6783,7 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen_____iter
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType__shield_and_handle_cancelled_error__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef__shield_and_handle_cancelled_error__LRUCacheWrapper_gen_____iter__(arg___mypyc_self__);
@@ -6836,7 +6836,7 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen___throw(
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType__shield_and_handle_cancelled_error__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_type = obj_type;
@@ -6844,13 +6844,13 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen___throw(
     if (obj_value == NULL) {
         arg_value = NULL;
     } else {
-        arg_value = obj_value; 
+        arg_value = obj_value;
     }
     PyObject *arg_traceback;
     if (obj_traceback == NULL) {
         arg_traceback = NULL;
     } else {
-        arg_traceback = obj_traceback; 
+        arg_traceback = obj_traceback;
     }
     PyObject *retval = CPyDef__shield_and_handle_cancelled_error__LRUCacheWrapper_gen___throw(arg___mypyc_self__, arg_type, arg_value, arg_traceback);
     return retval;
@@ -6949,7 +6949,7 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen___close(
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType__shield_and_handle_cancelled_error__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef__shield_and_handle_cancelled_error__LRUCacheWrapper_gen___close(arg___mypyc_self__);
@@ -6975,7 +6975,7 @@ PyObject *CPyPy__shield_and_handle_cancelled_error__LRUCacheWrapper_gen_____awai
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType__shield_and_handle_cancelled_error__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru._shield_and_handle_cancelled_error__LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef__shield_and_handle_cancelled_error__LRUCacheWrapper_gen_____await__(arg___mypyc_self__);
@@ -7050,14 +7050,14 @@ PyObject *CPyPy__LRUCacheWrapper____shield_and_handle_cancelled_error(PyObject *
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_cache_item;
     if (likely(Py_TYPE(obj_cache_item) == CPyType__CacheItem))
         arg_cache_item = obj_cache_item;
     else {
-        CPy_TypeError("async_lru._CacheItem", obj_cache_item); 
+        CPy_TypeError("async_lru._CacheItem", obj_cache_item);
         goto fail;
     }
     PyObject *arg_key = obj_key;
@@ -8264,7 +8264,7 @@ __LL21: ;
         if (likely(Py_TYPE(__tmp24) == CPyType__CacheItem))
             __tmp25 = __tmp24;
         else {
-            CPy_TypeError("async_lru._CacheItem", __tmp24); 
+            CPy_TypeError("async_lru._CacheItem", __tmp24);
             __tmp25 = NULL;
         }
         cpy_r_r177.f1 = __tmp25;
@@ -8765,7 +8765,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen_____next__(PyObject *self, PyObj
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapper_gen_____next__(arg___mypyc_self__);
@@ -8800,7 +8800,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen___send(PyObject *self, PyObject 
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_arg = obj_arg;
@@ -8827,7 +8827,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen_____iter__(PyObject *self, PyObj
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapper_gen_____iter__(arg___mypyc_self__);
@@ -8880,7 +8880,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen___throw(PyObject *self, PyObject
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_type = obj_type;
@@ -8888,13 +8888,13 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen___throw(PyObject *self, PyObject
     if (obj_value == NULL) {
         arg_value = NULL;
     } else {
-        arg_value = obj_value; 
+        arg_value = obj_value;
     }
     PyObject *arg_traceback;
     if (obj_traceback == NULL) {
         arg_traceback = NULL;
     } else {
-        arg_traceback = obj_traceback; 
+        arg_traceback = obj_traceback;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapper_gen___throw(arg___mypyc_self__, arg_type, arg_value, arg_traceback);
     return retval;
@@ -8993,7 +8993,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen___close(PyObject *self, PyObject
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapper_gen___close(arg___mypyc_self__);
@@ -9019,7 +9019,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapper_gen_____await__(PyObject *self, PyOb
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapper_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapper_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapper_gen_____await__(arg___mypyc_self__);
@@ -9094,7 +9094,7 @@ PyObject *CPyPy__LRUCacheWrapper_____call__(PyObject *self, PyObject *const *arg
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_fn_args = obj_fn_args;
@@ -9145,7 +9145,7 @@ PyObject *CPyPy__LRUCacheWrapper_____get__(PyObject *self, PyObject *const *args
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapper))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_self);
         goto fail;
     }
     PyObject *arg_instance = obj_instance;
@@ -9158,7 +9158,7 @@ PyObject *CPyPy__LRUCacheWrapper_____get__(PyObject *self, PyObject *const *args
         arg_owner = NULL;
     }
     if (arg_owner != NULL) goto __LL28;
-    CPy_TypeError("object or None", obj_owner); 
+    CPy_TypeError("object or None", obj_owner);
     goto fail;
 __LL28: ;
     PyObject *retval = CPyDef__LRUCacheWrapper_____get__(arg_self, arg_instance, arg_owner);
@@ -9677,14 +9677,14 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod_____init__(PyObject *self, PyObje
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     PyObject *arg_wrapper;
     if (likely(Py_TYPE(obj_wrapper) == CPyType__LRUCacheWrapper))
         arg_wrapper = obj_wrapper;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapper", obj_wrapper); 
+        CPy_TypeError("async_lru._LRUCacheWrapper", obj_wrapper);
         goto fail;
     }
     PyObject *arg_instance = obj_instance;
@@ -9831,7 +9831,7 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod___cache_invalidate(PyObject *self
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     PyObject *arg_args = obj_args;
@@ -9886,7 +9886,7 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod___cache_clear(PyObject *self, PyO
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     char retval = CPyDef__LRUCacheWrapperInstanceMethod___cache_clear(arg_self);
@@ -10231,7 +10231,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen_____next__(PyObje
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapperInstanceMethod_gen_____next__(arg___mypyc_self__);
@@ -10266,7 +10266,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen___send(PyObject *
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_arg = obj_arg;
@@ -10293,7 +10293,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen_____iter__(PyObje
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapperInstanceMethod_gen_____iter__(arg___mypyc_self__);
@@ -10346,7 +10346,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen___throw(PyObject 
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_type = obj_type;
@@ -10354,13 +10354,13 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen___throw(PyObject 
     if (obj_value == NULL) {
         arg_value = NULL;
     } else {
-        arg_value = obj_value; 
+        arg_value = obj_value;
     }
     PyObject *arg_traceback;
     if (obj_traceback == NULL) {
         arg_traceback = NULL;
     } else {
-        arg_traceback = obj_traceback; 
+        arg_traceback = obj_traceback;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapperInstanceMethod_gen___throw(arg___mypyc_self__, arg_type, arg_value, arg_traceback);
     return retval;
@@ -10459,7 +10459,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen___close(PyObject 
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapperInstanceMethod_gen___close(arg___mypyc_self__);
@@ -10485,7 +10485,7 @@ PyObject *CPyPy_cache_close__LRUCacheWrapperInstanceMethod_gen_____await__(PyObj
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType_cache_close__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.cache_close__LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef_cache_close__LRUCacheWrapperInstanceMethod_gen_____await__(arg___mypyc_self__);
@@ -10558,7 +10558,7 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod___cache_close(PyObject *self, PyO
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     char arg_cancel;
@@ -10616,7 +10616,7 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod___cache_info(PyObject *self, PyOb
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     PyObject *retval = CPyDef__LRUCacheWrapperInstanceMethod___cache_info(arg_self);
@@ -10660,7 +10660,7 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod___cache_parameters(PyObject *self
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     PyObject *retval = CPyDef__LRUCacheWrapperInstanceMethod___cache_parameters(arg_self);
@@ -11106,7 +11106,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen_____next__(PyObjec
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapperInstanceMethod_gen_____next__(arg___mypyc_self__);
@@ -11141,7 +11141,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen___send(PyObject *s
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_arg = obj_arg;
@@ -11168,7 +11168,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen_____iter__(PyObjec
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapperInstanceMethod_gen_____iter__(arg___mypyc_self__);
@@ -11221,7 +11221,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen___throw(PyObject *
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *arg_type = obj_type;
@@ -11229,13 +11229,13 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen___throw(PyObject *
     if (obj_value == NULL) {
         arg_value = NULL;
     } else {
-        arg_value = obj_value; 
+        arg_value = obj_value;
     }
     PyObject *arg_traceback;
     if (obj_traceback == NULL) {
         arg_traceback = NULL;
     } else {
-        arg_traceback = obj_traceback; 
+        arg_traceback = obj_traceback;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapperInstanceMethod_gen___throw(arg___mypyc_self__, arg_type, arg_value, arg_traceback);
     return retval;
@@ -11334,7 +11334,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen___close(PyObject *
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapperInstanceMethod_gen___close(arg___mypyc_self__);
@@ -11360,7 +11360,7 @@ PyObject *CPyPy___call___3__LRUCacheWrapperInstanceMethod_gen_____await__(PyObje
     if (likely(Py_TYPE(obj___mypyc_self__) == CPyType___call___3__LRUCacheWrapperInstanceMethod_gen))
         arg___mypyc_self__ = obj___mypyc_self__;
     else {
-        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__); 
+        CPy_TypeError("async_lru.__call____LRUCacheWrapperInstanceMethod_gen", obj___mypyc_self__);
         goto fail;
     }
     PyObject *retval = CPyDef___call___3__LRUCacheWrapperInstanceMethod_gen_____await__(arg___mypyc_self__);
@@ -11435,7 +11435,7 @@ PyObject *CPyPy__LRUCacheWrapperInstanceMethod_____call__(PyObject *self, PyObje
     if (likely(Py_TYPE(obj_self) == CPyType__LRUCacheWrapperInstanceMethod))
         arg_self = obj_self;
     else {
-        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self); 
+        CPy_TypeError("async_lru._LRUCacheWrapperInstanceMethod", obj_self);
         goto fail;
     }
     PyObject *arg_fn_args = obj_fn_args;
@@ -12014,7 +12014,7 @@ PyObject *CPyPy__make_wrapper(PyObject *self, PyObject *const *args, size_t narg
         arg_maxsize = NULL;
     }
     if (arg_maxsize != NULL) goto __LL37;
-    CPy_TypeError("int or None", obj_maxsize); 
+    CPy_TypeError("int or None", obj_maxsize);
     goto fail;
 __LL37: ;
     char arg_typed;
@@ -12039,7 +12039,7 @@ __LL37: ;
         arg_ttl = NULL;
     }
     if (arg_ttl != NULL) goto __LL38;
-    CPy_TypeError("float or None", obj_ttl); 
+    CPy_TypeError("float or None", obj_ttl);
     goto fail;
 __LL38: ;
     PyObject *retval = CPyDef__make_wrapper(arg_maxsize, arg_typed, arg_ttl);
@@ -12292,7 +12292,7 @@ PyObject *CPyPy_alru_cache(PyObject *self, PyObject *const *args, size_t nargs, 
     if (arg_maxsize != NULL) goto __LL40;
     arg_maxsize = obj_maxsize;
     if (arg_maxsize != NULL) goto __LL40;
-    CPy_TypeError("union[int, None, object]", obj_maxsize); 
+    CPy_TypeError("union[int, None, object]", obj_maxsize);
     goto fail;
 __LL40: ;
     char arg_typed;
@@ -12319,7 +12319,7 @@ __LL40: ;
         arg_ttl = NULL;
     }
     if (arg_ttl != NULL) goto __LL41;
-    CPy_TypeError("float or None", obj_ttl); 
+    CPy_TypeError("float or None", obj_ttl);
     goto fail;
 __LL41: ;
     PyObject *retval = CPyDef_alru_cache(arg_maxsize, arg_typed, arg_ttl);
@@ -14251,7 +14251,7 @@ int CPyGlobalsInit(void)
 {
     static int is_initialized = 0;
     if (is_initialized) return 0;
-    
+
     CPy_Init();
     CPyModule_async_lru = Py_None;
     CPyModule_builtins = Py_None;

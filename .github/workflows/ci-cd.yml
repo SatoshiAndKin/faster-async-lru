@@ -48,7 +48,7 @@ jobs:
     - name: Setup Python
       uses: actions/setup-python@v6
       with:
-        python-version: '3.14'
+        python-version: '3.12'
         cache: 'pip'
         cache-dependency-path: '**/requirements*.txt'
     - name: Pre-Commit hooks
@@ -60,9 +60,8 @@ jobs:
     - name: Install itself
       run: |
         pip install .
-    - name: Run linter
-      run: |
-        make lint
+    - name: Run type checks
+      run: mypy
     - name: Prepare twine checker
       run: |
         pip install -U twine wheel build
@@ -75,7 +74,7 @@ jobs:
     name: Test
     strategy:
       matrix:
-        pyver: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        pyver: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
         os: [ubuntu, macos, windows]
         experimental: [false]
         include:

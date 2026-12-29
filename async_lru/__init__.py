@@ -1,11 +1,9 @@
 import asyncio
-import dataclasses
 import functools
 import inspect
 import logging
 import os
 import sys
-from asyncio.coroutines import _is_coroutine  # type: ignore[attr-defined]
 from typing import (
     Any,
     Callable,
@@ -78,11 +76,20 @@ class _CacheParameters(TypedDict):
 
 
 @final
-@dataclasses.dataclass
 class _CacheItem(Generic[_R]):
     task: "asyncio.Task[_R]"
     later_call: Optional[asyncio.Handle]
     waiters: int
+
+    def __init__(
+        self,
+        task: "asyncio.Task[_R]",
+        later_call: Optional[asyncio.Handle],
+        waiters: int,
+    ) -> None:
+        self.task = task
+        self.later_call = later_call
+        self.waiters = waiters
 
     def cancel(self) -> None:
         if self.later_call is not None:
@@ -91,7 +98,6 @@ class _CacheItem(Generic[_R]):
 
 
 @final
-#@mypyc_attr(native_class=False)
 class _LRUCacheWrapper(Generic[_R]):
     def __init__(
         self,
@@ -116,10 +122,7 @@ class _LRUCacheWrapper(Generic[_R]):
             self.__doc__: Final = fn.__doc__
         except AttributeError:
             pass
-        try:
-            self.__annotations__: Final = fn.__annotations__
-        except AttributeError:
-            pass
+        self.__annotations__: Final = getattr(fn, "__annotations__", None) or {}
         try:
             self.__dict__ = dict(fn.__dict__)
         except AttributeError:
@@ -132,19 +135,23 @@ class _LRUCacheWrapper(Generic[_R]):
         self.__maxsize: Final = maxsize
         self.__typed: Final = typed
         self.__ttl: Final = ttl
-        self.__cache: Final[OrderedDict[Hashable, _CacheItem[_R]]] = OrderedDict()
-        self.__closed = False
-        self.__hits = 0
-        self.__misses = 0
+        # mypyc does not mangle double-underscore names. Keep the same names
+        # for compiled and Python callers that inspect cache state.
+        self._LRUCacheWrapper__cache: Final[
+            OrderedDict[Hashable, _CacheItem[_R]]
+        ] = OrderedDict()
+        self._LRUCacheWrapper__closed = False
+        self._LRUCacheWrapper__hits = 0
+        self._LRUCacheWrapper__misses = 0
         self.__first_loop: Optional[asyncio.AbstractEventLoop] = None
 
     @property
-    def __tasks(self) -> List["asyncio.Task[_R]"]:
+    def _LRUCacheWrapper__tasks(self) -> List["asyncio.Task[_R]"]:
         # NOTE: I don't think we need to form a set first here but not too sure we want it for guarantees
         return list(
             {
                 cache_item.task
-                for cache_item in self.__cache.values()
+                for cache_item in self._LRUCacheWrapper__cache.values()
                 if not cache_item.task.done()
             }
         )
@@ -162,7 +169,7 @@ class _LRUCacheWrapper(Generic[_R]):
     def cache_invalidate(self, /, *args: Hashable, **kwargs: Any) -> bool:
         key = _make_key(args, kwargs, self.__typed)
 
-        cache_item = self.__cache.pop(key, None)
+        cache_item = self._LRUCacheWrapper__cache.pop(key, None)
         if cache_item is None:
             return False
         else:
@@ -170,20 +177,20 @@ class _LRUCacheWrapper(Generic[_R]):
             return True
 
     def cache_clear(self) -> None:
-        self.__hits = 0
-        self.__misses = 0
+        self._LRUCacheWrapper__hits = 0
+        self._LRUCacheWrapper__misses = 0
 
-        for c in self.__cache.values():
+        for c in self._LRUCacheWrapper__cache.values():
             if c.later_call:
                 c.later_call.cancel()
-        self.__cache.clear()
+        self._LRUCacheWrapper__cache.clear()
 
     async def cache_close(self, *, wait: bool = False) -> None:
         loop = get_running_loop()
         self._check_loop(loop)
-        self.__closed = True
+        self._LRUCacheWrapper__closed = True
 
-        tasks = self.__tasks
+        tasks = self._LRUCacheWrapper__tasks
         if not tasks:
             return
 
@@ -197,43 +204,41 @@ class _LRUCacheWrapper(Generic[_R]):
 
     def cache_info(self) -> functools._CacheInfo:
         return _CacheInfo(
-            self.__hits,
-            self.__misses,
+            self._LRUCacheWrapper__hits,
+            self._LRUCacheWrapper__misses,
             self.__maxsize,
-            len(self.__cache),
+            len(self._LRUCacheWrapper__cache),
         )
 
     def cache_parameters(self) -> _CacheParameters:
         return _CacheParameters(
             maxsize=self.__maxsize,
             typed=self.__typed,
-            tasks=len(self.__tasks),
-            closed=self.__closed,
+            tasks=len(self._LRUCacheWrapper__tasks),
+            closed=self._LRUCacheWrapper__closed,
         )
 
     def _cache_hit(self, key: Hashable) -> None:
-        self.__hits += 1
-        self.__cache.move_to_end(key)
+        self._LRUCacheWrapper__hits += 1
+        self._LRUCacheWrapper__cache.move_to_end(key)
 
     def _cache_miss(self, key: Hashable) -> None:
-        self.__misses += 1
+        self._LRUCacheWrapper__misses += 1
 
     def _task_done_callback(self, key: Hashable, task: "asyncio.Task[_R]") -> None:
         # We must use the private attribute instead of `exception()`
         # so asyncio does not set `task.__log_traceback = False` on
         # the false assumption that the caller read the task Exception
         if task.cancelled() or task._exception is not None:
-            self.__cache.pop(key, None)
+            self._LRUCacheWrapper__cache.pop(key, None)
             return
 
-        cache = self.__cache
+        cache = self._LRUCacheWrapper__cache
         cache_item = cache.get(key)
         ttl = self.__ttl
         if ttl is not None and cache_item is not None:
             loop = asyncio.get_running_loop()
-            cache_item.later_call = loop.call_later(
-                ttl, cache.pop, key, None
-            )
+            cache_item.later_call = loop.call_later(ttl, cache.pop, key, None)
 
     async def _shield_and_handle_cancelled_error(
         self, cache_item: _CacheItem[_T], key: Hashable
@@ -247,8 +252,10 @@ class _LRUCacheWrapper(Generic[_R]):
             # cancel the underlying task and remove the cache entry.
             if cache_item.waiters == 1 and not task.done():
                 cache_item.cancel()  # Cancel TTL expiration
-                task.cancel(f"alru_cache {task} has no more waiters")  # Cancel the running coroutine
-                self.__cache.pop(key, None)  # Remove from cache
+                task.cancel(
+                    f"alru_cache {task} has no more waiters"
+                )  # Cancel the running coroutine
+                self._LRUCacheWrapper__cache.pop(key, None)  # Remove from cache
             raise
         finally:
             # Each logical waiter decrements waiters on exit (normal or cancelled).
@@ -257,7 +264,7 @@ class _LRUCacheWrapper(Generic[_R]):
     async def __call__(self, /, *fn_args: Any, **fn_kwargs: Any) -> _R:
         task: asyncio.Task[_R]
 
-        if self.__closed:
+        if self._LRUCacheWrapper__closed:
             raise RuntimeError(f"alru_cache is closed for {self}")
 
         loop = get_running_loop()
@@ -265,7 +272,7 @@ class _LRUCacheWrapper(Generic[_R]):
 
         key = _make_key(fn_args, fn_kwargs, self.__typed)
 
-        cache = self.__cache
+        cache = self._LRUCacheWrapper__cache
 
         cache_item = cache.get(key)
 
@@ -306,7 +313,6 @@ class _LRUCacheWrapper(Generic[_R]):
 
 
 @final
-#@mypyc_attr(native_class=False)
 class _LRUCacheWrapperInstanceMethod(Generic[_R, _T]):
     def __init__(
         self,
@@ -384,10 +390,10 @@ def _make_wrapper(
         if hasattr(fn, "_make_unbound_method"):
             fn = fn._make_unbound_method()
 
-        wrapper = _LRUCacheWrapper(cast(_CB[_R], fn), maxsize, typed, ttl)  # type: ignore [redundant-cast]
+        wrapper = _LRUCacheWrapper(cast(_CB[_R], fn), maxsize, typed, ttl)
         if _PYTHON_GTE_312:
             wrapper = markcoroutinefunction(wrapper)  # type: ignore [misc]
-        return wrapper  # type: ignore [no-any-return]
+        return wrapper
 
     return wrapper
 
