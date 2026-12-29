@@ -14,12 +14,12 @@ async def test_alru_cache_removing_lru_keys(check_lru: Callable[..., None]) -> N
         check_lru(coro, hits=0, misses=i + 1, cache=i + 1, tasks=0, maxsize=3)
 
     check_lru(coro, hits=0, misses=3, cache=3, tasks=0, maxsize=3)
-    assert list(coro._LRUCacheWrapper__cache) == [3, 4, 5]  # type: ignore[attr-defined]
+    assert list(coro._LRUCacheWrapper__cache) == [3, 4, 5]
 
     for v in [3, 2, 1]:
         await coro(v)
     check_lru(coro, hits=1, misses=5, cache=3, tasks=0, maxsize=3)
-    assert list(coro._LRUCacheWrapper__cache) == [3, 2, 1]  # type: ignore[attr-defined]
+    assert list(coro._LRUCacheWrapper__cache) == [3, 2, 1]
 
 
 async def test_alru_cache_removing_lru_keys_with_full_displacement(
@@ -34,12 +34,12 @@ async def test_alru_cache_removing_lru_keys_with_full_displacement(
         check_lru(coro, hits=0, misses=i + 1, cache=i + 1, tasks=0, maxsize=3)
 
     check_lru(coro, hits=0, misses=3, cache=3, tasks=0, maxsize=3)
-    assert list(coro._LRUCacheWrapper__cache) == [3, 4, 5]  # type: ignore[attr-defined]
+    assert list(coro._LRUCacheWrapper__cache) == [3, 4, 5]
 
     for v in [1, 2, 3]:
         await coro(v)
     check_lru(coro, hits=0, misses=6, cache=3, tasks=0, maxsize=3)
-    assert list(coro._LRUCacheWrapper__cache) == [1, 2, 3]  # type: ignore[attr-defined]
+    assert list(coro._LRUCacheWrapper__cache) == [1, 2, 3]
 
 
 async def test_alru_cache_none_max_size(check_lru: Callable[..., None]) -> None:

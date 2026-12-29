@@ -20,7 +20,7 @@ async def test_done_callback_cancelled() -> None:
 
     await asyncio.sleep(0)
 
-    assert task not in wrapped._LRUCacheWrapper__tasks  # type: ignore[attr-defined]
+    assert task not in wrapped._LRUCacheWrapper__tasks
 
 
 async def test_done_callback_exception() -> None:
@@ -38,7 +38,7 @@ async def test_done_callback_exception() -> None:
 
     await asyncio.sleep(0)
 
-    assert task not in wrapped._LRUCacheWrapper__tasks  # type: ignore[attr-defined]
+    assert task not in wrapped._LRUCacheWrapper__tasks
 
 
 async def test_cache_invalidate_typed() -> None:
@@ -116,13 +116,13 @@ def test_cache_info() -> None:
 
     assert (0, 0, 3, 0) == wrapped.cache_info()
 
-    wrapped._LRUCacheWrapper__cache[1] = 1  # type: ignore[attr-defined]
+    wrapped._LRUCacheWrapper__cache[1] = 1  # type: ignore[assignment]
 
     assert (0, 0, 3, 1) == wrapped.cache_info()
 
-    wrapped._LRUCacheWrapper__hits = 2  # type: ignore[attr-defined]
-    wrapped._LRUCacheWrapper__misses = 3  # type: ignore[attr-defined]
-    wrapped._LRUCacheWrapper__cache[2] = 2  # type: ignore[attr-defined]
+    wrapped._LRUCacheWrapper__hits = 2
+    wrapped._LRUCacheWrapper__misses = 3
+    wrapped._LRUCacheWrapper__cache[2] = 2  # type: ignore[assignment]
 
     assert (2, 3, 3, 2) == wrapped.cache_info()
 
@@ -155,6 +155,6 @@ async def test_cache_miss() -> None:
 
 async def test_forbid_call_closed() -> None:
     wrapped = _LRUCacheWrapper(mock.AsyncMock(return_value=1), None, True, None)
-    wrapped._LRUCacheWrapper__closed = True  # type: ignore[attr-defined]
+    wrapped._LRUCacheWrapper__closed = True
     with pytest.raises(RuntimeError):
         await wrapped(123)
