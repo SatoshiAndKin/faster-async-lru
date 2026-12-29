@@ -27,10 +27,10 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-          
+
       - name: Compile
         run: pip install .
-          
+
       - name: Normalize C files for diffchecking
         # This makes it much easier to diffcheck changes in the C files
         run: |
@@ -40,6 +40,7 @@ jobs:
               sed -i '1i#ifndef DIFFCHECK_PLACEHOLDER\n#define DIFFCHECK_PLACEHOLDER 0\n#endif' "$f"
             fi
           done
+          sed -i 's/[[:blank:]]*$//' build/*.c
           # Replace line number in CPy_AddTraceback with macro
           sed -i 's/\(CPy_AddTraceback([^,]*, *[^,]*, *\)[0-9]\+\(, *[^)]*)\)/\1DIFFCHECK_PLACEHOLDER\2/g' build/*.c
           # Replace index in CPyStatics[...] with macro

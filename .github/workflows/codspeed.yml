@@ -49,7 +49,12 @@ jobs:
       - name: Create empty pytest config
         run: echo "[pytest]" > .empty-pytest.ini
 
+      - name: Validate benchmarks on the fork
+        if: github.repository_owner == 'SatoshiAndKin'
+        run: pytest -c .empty-pytest.ini --codspeed benchmark.py --timeout=0
+
       - name: Run the benchmarks
+        if: github.repository_owner != 'SatoshiAndKin'
         uses: CodSpeedHQ/action@v4
         with:
           mode: instrumentation
