@@ -60,9 +60,8 @@ jobs:
     - name: Install itself
       run: |
         pip install .
-    - name: Run linter
-      run: |
-        make lint
+    - name: Run type checks
+      run: mypy
     - name: Prepare twine checker
       run: |
         pip install -U twine wheel build
