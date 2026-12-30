@@ -112,7 +112,7 @@ jobs:
     - name: Upload coverage
       uses: codecov/codecov-action@v5
       with:
-        file: ./coverage.xml
+        files: ./coverage.xml
         flags: unit
 
   check:  # This job does nothing and is only used for the branch protection
@@ -123,10 +123,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Decide whether the needed jobs succeeded or failed
-      uses: re-actors/alls-green@release/v1
-      with:
-        jobs: ${{ toJSON(needs) }}
+    - name: Require lint and tests to pass
+      env:
+        LINT_RESULT: ${{ needs.lint.result }}
+        TEST_RESULT: ${{ needs.test.result }}
+      run: |
+        printf 'Lint: %s\nTests: %s\n' "$LINT_RESULT" "$TEST_RESULT"
+        test "$LINT_RESULT" = success && test "$TEST_RESULT" = success
 
   deploy:
     name: Deploy
